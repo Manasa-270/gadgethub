@@ -1,0 +1,110 @@
+.page-products .catalog-intro {
+  margin-bottom: 24px;
+}
+
+.page-products .filter-layout {
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+}
+
+.page-products .filter-layout > div {
+  min-width: 0;
+}
+
+.page-products .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.page-products .toolbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.page-products .toolbar select {
+  min-width: 190px;
+}
+
+.page-products .filter-panel {
+  position: sticky;
+  top: 138px;
+  align-self: start;
+  max-height: calc(100vh - 156px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.page-products #catalog-grid {
+  align-items: stretch;
+}
+
+.page-products #catalog-grid .product-card {
+  height: 100%;
+}
+
+.page-products #catalog-grid .product-image {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 18px;
+  background: #F8FAFC;
+}
+
+.page-products #catalog-grid .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.page-products #catalog-grid .product-actions {
+  margin-top: auto;
+}
+
+.page-products .empty-state {
+  margin: 14px 0;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: white;
+  text-align: center;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .page-products .filter-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .page-products #catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-products .filter-panel {
+    top: 220px;
+    max-height: calc(100vh - 238px);
+  }
+}
+
+@media (max-width: 760px) {
+  .page-products .filter-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .page-products .filter-panel {
+    position: static;
+    order: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .page-products .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-products .toolbar select {
+    width: 100%;
+  }
+}

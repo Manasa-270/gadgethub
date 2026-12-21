@@ -1,0 +1,54 @@
+New and replaced GadgetHub image assets
+
+The following local WebP files were downloaded from Unsplash and are used under
+the Unsplash License (https://unsplash.com/license). They are displayed as
+illustrative imagery, not as verified product photography for a particular
+model or seller.
+
+assets/banners/workspace.webp
+Source: https://images.unsplash.com/photo-1498050108023-c5249f4df085
+
+assets/banners/creator-studio.webp
+Source: https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea
+
+assets/products/action-camera.webp
+Source: https://images.unsplash.com/photo-1484506399805-c273b8e91dce
+
+assets/products/tripod.webp
+Source: https://images.unsplash.com/photo-1545254000-6c843440c5cd
+
+assets/products/studio-microphone.webp
+Source: https://images.unsplash.com/photo-1581548708095-7158f2e63857
+
+assets/products/ring-light.webp
+Source: https://images.unsplash.com/photo-1673196649671-eb09066ad6c1
+
+assets/products/keyboard.webp
+Source: https://images.unsplash.com/photo-1541140532154-b024d705b90a
+
+assets/products/mouse.webp
+Source: https://images.unsplash.com/photo-1527864550417-7fd91fc51a46
+
+assets/products/monitor.webp
+Source: https://images.unsplash.com/photo-1623251606108-512c7c4a3507
+
+assets/products/usb-hub.webp
+Source: https://images.unsplash.com/photo-1760376789487-994070337c76
+
+assets/products/studio-setup.webp
+Source: https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea
+
+assets/products/power-bank.webp
+Source: https://images.unsplash.com/photo-1566554738544-d962991c3fee
+
+assets/products/charger.webp
+Source: https://images.unsplash.com/photo-1583863788434-e58a36330cf0
+
+assets/products/laptop-stand.webp
+Source: https://images.unsplash.com/photo-1787366681962-4a435fb6a8ea
+
+assets/products/wireless-microphone.webp
+Source: https://images.unsplash.com/photo-1580493783887-8c874c534e93
+
+assets/products/tablet.webp
+Source: https://images.unsplash.com/photo-1623126908029-58cb08a2b272

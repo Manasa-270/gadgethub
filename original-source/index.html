@@ -1,0 +1,423 @@
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore smartphones, laptops, audio devices and gadgets at GadgetHub.">
+  <meta name="theme-color" content="#101D35">
+  <title>Home | GadgetHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body class="page-home">
+
+<a class="skip-link" href="#main-content">
+  Skip to main content
+</a>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+
+    <div class="header-top">
+
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GadgetHub</span>
+        </a>
+
+        <div class="tagline">Shop Smart. Choose Right.</div>
+      </div>
+
+      <form class="search-form"
+            action="products.html"
+            method="get"
+            role="search">
+
+        <label class="skip-link" for="site-search">
+          Search products
+        </label>
+
+        <input
+          id="site-search"
+          type="search"
+          name="q"
+          placeholder="Search smartphones, laptops, gadgets..."
+        >
+
+        <button type="submit" aria-label="Open product catalogue">
+          Search
+        </button>
+
+      </form>
+
+      <div class="header-tools">
+        <a href="login.html">Account</a>
+        <a href="cart.html">Cart</a>
+      </div>
+
+    </div>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="main-nav" aria-label="Main navigation"><div class="nav-inner"><a href="index.html" aria-current="page">Home</a><a href="products.html">Shop</a><a href="index.html#categories">Categories</a><a href="index.html#brands">Brands</a><a href="index.html#deals">Deals</a><a href="index.html#new-arrivals">New Arrivals</a><a href="contact.html">Support</a></div></nav>
+
+    <!-- MOBILE NAVIGATION -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+    <label for="menu-toggle" class="menu-button">Menu</label>
+    <nav class="mobile-nav" aria-label="Mobile navigation"><a href="index.html" aria-current="page">Home</a><a href="products.html">Shop</a><a href="index.html#categories">Categories</a><a href="index.html#brands">Brands</a><a href="index.html#deals">Deals</a><a href="index.html#new-arrivals">New Arrivals</a><a href="contact.html">Support</a></nav>
+
+  </div>
+</header>
+
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <section class="hero hero-slider" data-hero-slider aria-label="Featured GadgetHub collections">
+    <div class="hero-slides">
+      <article class="hero-slide">
+        <img class="hero-art img-fluid" src="assets/banners/herobanner.webp" alt="Laptop, smartphone, headphones and smartwatch arranged on a blue display">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Technology for every day</span>
+            <h1>Find the right tech for what’s next.</h1>
+            <p>Explore a considered mix of everyday electronics, creator gear and useful accessories.</p>
+            <div class="hero-actions">
+              <a class="btn" href="products.html">Shop Now <span aria-hidden="true">→</span></a>
+              <a class="hero-secondary" href="#categories">Browse Categories <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="hero-slide" hidden>
+        <img class="hero-art img-fluid" src="assets/banners/workspace.webp" alt="Laptop on a tidy desk in a bright workspace">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Work, study and create</span>
+            <h2>Build a setup that works for you.</h2>
+            <p>Browse computing essentials and desk accessories in one easy-to-explore catalogue.</p>
+            <div class="hero-actions">
+              <a class="btn" href="products.html#cat-computing">Explore Computing <span aria-hidden="true">→</span></a>
+              <a class="hero-secondary" href="#categories">View Categories <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="hero-slide" hidden>
+        <img class="hero-art img-fluid" src="assets/banners/creator-studio.webp" alt="Camera and lighting equipment in a studio setup">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">For makers and creators</span>
+            <h2>Explore the creator’s toolkit.</h2>
+            <p>Find cameras, microphones, tripods and lighting accessories in the creator gear collection.</p>
+            <div class="hero-actions">
+              <a class="btn" href="products.html#cat-camera-gear">Shop Creator Gear <span aria-hidden="true">→</span></a>
+              <a class="hero-secondary" href="#creator-gear">Discover the range <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="hero-controls container">
+      <div class="hero-arrows" aria-label="Hero banner controls">
+        <button class="hero-arrow" type="button" data-slide-step="-1" aria-label="Previous banner">‹</button>
+        <button class="hero-arrow" type="button" data-slide-step="1" aria-label="Next banner">›</button>
+      </div>
+      <div class="hero-indicators" role="group" aria-label="Choose a featured banner">
+        <button type="button" data-slide-to="0" aria-pressed="true" aria-label="Show slide 1"></button>
+        <button type="button" data-slide-to="1" aria-pressed="false" aria-label="Show slide 2"></button>
+        <button type="button" data-slide-to="2" aria-pressed="false" aria-label="Show slide 3"></button>
+      </div>
+    </div>
+    <p class="skip-link" aria-live="polite" data-slide-status>Featured collection 1 of 3</p>
+  </section>
+
+
+  <section class="benefits-strip" aria-label="Illustrative store benefits">
+    <div class="container benefits-strip-grid">
+      <article><span aria-hidden="true">G</span><div><h2>Genuine Products</h2><p>Verify the seller and product source before purchase.</p></div></article>
+      <article><span aria-hidden="true">W</span><div><h2>Warranty</h2><p>Coverage depends on the manufacturer and seller policy.</p></div></article>
+      <article><span aria-hidden="true">R</span><div><h2>Easy Returns</h2><p>Check the applicable return terms before ordering.</p></div></article>
+      <article><span aria-hidden="true">S</span><div><h2>Secure Checkout</h2><p>Checkout here is a local demonstration; no payment is processed.</p></div></article>
+    </div>
+  </section>
+
+  <!-- EXPLORE CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Explore Categories</h2>
+          <p>
+            Find the technology that fits your everyday needs.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="category-grid">
+
+        <!-- SMARTPHONES -->
+        <a class="category-card" href="products.html#cat-smartphones">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/smartphone.webp" alt="Smartphone">
+
+          <span>
+            <strong>Smartphones</strong>
+            <small>Phones and accessories</small>
+          </span>
+        </a>
+
+
+        <!-- LAPTOPS -->
+        <a class="category-card" href="products.html#cat-computing">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/laptop.webp" alt="Laptop">
+
+          <span>
+            <strong>Laptops</strong>
+            <small>Study, work and gaming</small>
+          </span>
+        </a>
+
+
+        <!-- AUDIO -->
+        <a class="category-card" href="products.html#cat-audio">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/headphones.webp" alt="Headphones">
+
+          <span>
+            <strong>Audio</strong>
+            <small>Earbuds and headphones</small>
+          </span>
+        </a>
+
+
+        <!-- WEARABLES -->
+        <a class="category-card" href="products.html#cat-wearables">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/smartwatch.webp" alt="Smartwatch">
+
+          <span>
+            <strong>Wearables</strong>
+            <small>Watches and fitness bands</small>
+          </span>
+        </a>
+
+
+        <!-- GAMING -->
+        <a class="category-card" href="products.html#cat-gaming">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/gaming.webp" alt="Gaming controller">
+
+          <span>
+            <strong>Gaming</strong>
+            <small>Gear for play</small>
+          </span>
+        </a>
+
+
+        <!-- TABLETS -->
+        <a class="category-card" href="products.html#cat-computing">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/tablet.webp" alt="Tablet">
+
+          <span>
+            <strong>Tablets</strong>
+            <small>Portable productivity</small>
+          </span>
+        </a>
+
+
+        <!-- CAMERAS -->
+        <a class="category-card" href="products.html#cat-camera-gear">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/camera.webp" alt="Digital camera">
+
+          <span>
+            <strong>Cameras</strong>
+            <small>Capture every moment</small>
+          </span>
+        </a>
+
+
+        <!-- ACCESSORIES -->
+        <a class="category-card" href="products.html#cat-accessories">
+          <img class="img-fluid" loading="lazy" decoding="async" src="assets/products/usb-hub.webp" alt="USB hub">
+
+          <span>
+            <strong>Accessories & Smart Gadgets</strong>
+            <small>Useful everyday tech</small>
+          </span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="section section-soft home-product-section" id="best-sellers">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Best Sellers</h2><p>Sample picks for this demonstration; no sales ranking is represented.</p></div>
+        <a class="section-link" href="products.html">View All Products <span aria-hidden="true">&gt;</span></a>
+      </div>
+      <div class="product-grid" data-product-list="everyday-smartphone performance-laptop wireless-headphones smartwatch"></div>
+    </div>
+  </section>
+
+  <section class="section home-product-section" id="new-arrivals">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>New Arrivals</h2><p>Fresh additions to this sample catalogue.</p></div>
+        <a class="section-link" href="products.html">View All Products <span aria-hidden="true">&gt;</span></a>
+      </div>
+      <div class="product-grid" data-product-list="action-camera portable-tablet camera-tripod laptop-stand"></div>
+    </div>
+  </section>
+
+  <section class="section section-soft home-product-section" id="trending">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Trending Gadgets</h2><p>A curated sample selection; no live trend data is represented.</p></div>
+        <a class="section-link" href="products.html">View All Products <span aria-hidden="true">&gt;</span></a>
+      </div>
+      <div class="product-grid" data-product-list="earbuds portable-power-bank compact-keyboard ring-light"></div>
+    </div>
+  </section>
+
+  <section class="section home-product-section" id="creator-gear">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Creator's Studio</h2><p>Cameras, support gear and lighting for a creative setup.</p></div>
+        <a class="section-link" href="products.html#cat-camera-gear">View Creator Gear <span aria-hidden="true">&gt;</span></a>
+      </div>
+      <div class="product-grid" data-product-list="mirrorless-camera camera-tripod camera-microphone wireless-microphone studio-light-kit"></div>
+    </div>
+  </section>
+
+  <section class="section section-soft home-product-section" id="deals">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Exclusive Deals</h2><p>Browse value-focused sample picks. Prices are illustrative; no discount or saving is claimed.</p></div>
+        <a class="section-link" href="products.html">Explore the Catalogue <span aria-hidden="true">&gt;</span></a>
+      </div>
+      <div class="product-grid" data-product-list="everyday-tech-hub usb-charger wireless-mouse wireless-headphones"></div>
+    </div>
+  </section>
+
+  <section class="section home-brands" id="brands">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Featured Brands</h2><p>A few familiar technology names, shown for illustration only.</p></div>
+      </div>
+      <div class="brand-list" aria-label="Illustrative technology brand names">
+        <span>Apple</span><span>Samsung</span><span>Lenovo</span><span>Sony</span><span>Canon</span><span>Logitech</span>
+      </div>
+      <p class="small-print">Brand names are shown for discovery only. This demonstration does not confirm product availability or affiliation.</p>
+    </div>
+  </section>
+
+  <!-- PROMOTIONAL SECTION -->
+  <section class="section">
+    <div class="container">
+
+      <div class="promo-band">
+
+        <div>
+          <span class="eyebrow">
+            Choose with confidence
+          </span>
+
+          <h2>
+            Explore with the details that matter to you.
+          </h2>
+
+          <p>
+            Browse the sample catalogue by product type, compare available
+            listing details and build a shortlist for your next setup.
+          </p>
+        </div>
+
+        <a class="btn btn-light" href="products.html#cat-camera-gear">
+          Explore Creator Gear
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GadgetHub</span>
+        </a>
+
+        <p>
+          Shop Smart. Choose Right. Discover thoughtfully
+          presented technology, useful product information
+          and gadgets for everyday life.
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="products.html#categories">Categories</a>
+        <a href="cart.html">Shopping Cart</a>
+      </div>
+
+
+      <div class="footer-column">
+        <h3>GadgetHub</h3>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+
+
+      <div class="footer-column">
+        <h3>Information</h3>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="login.html">My Account</a>
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+      <span>
+        © 2026 GadgetHub. Frontend project demonstration.
+      </span>
+
+      <span>
+        Shop Smart. Choose Right.
+      </span>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>

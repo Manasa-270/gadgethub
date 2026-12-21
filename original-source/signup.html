@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a sample GadgetHub account using the registration interface.">
+  <meta name="theme-color" content="#101D35">
+  <title>Sign Up | GadgetHub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GadgetHub</span>
+        </a>
+        <div class="tagline">Shop Smart. Choose Right.</div>
+      </div>
+
+      <form class="search-form" action="products.html" method="get" role="search">
+        <label class="skip-link" for="site-search">Search products</label>
+        <input id="site-search" type="search" name="q" placeholder="Search smartphones, laptops, gadgets...">
+        <button type="submit" aria-label="Open product catalogue">Search</button>
+      </form>
+
+      <div class="header-tools">
+        <a href="login.html" aria-current="page">Account</a>
+        <a href="cart.html">Cart</a>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation"><div class="nav-inner"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="index.html#categories">Categories</a><a href="index.html#brands">Brands</a><a href="index.html#deals">Deals</a><a href="index.html#new-arrivals">New Arrivals</a><a href="contact.html">Support</a></div></nav>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+    <label for="menu-toggle" class="menu-button">Menu</label>
+    <nav class="mobile-nav" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="index.html#categories">Categories</a><a href="index.html#brands">Brands</a><a href="index.html#deals">Deals</a><a href="index.html#new-arrivals">New Arrivals</a><a href="contact.html">Support</a></nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <section class="page-intro">
+    <div class="container page-heading">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> / Create Your Account
+      </div>
+      <h1>Create Your Account</h1>
+      <p>Create a temporary demo session. No real account is created and passwords are never saved.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="auth-wrap">
+        <div class="content-card card">
+
+          <form id="signup-form" class="mt-20" action="#" method="post">
+            <div class="form-grid">
+
+              <div class="form-field full">
+                <label for="signup-name">Full name</label>
+                <input class="form-control" id="signup-name" name="name" autocomplete="name" maxlength="80" required>
+              </div>
+
+              <div class="form-field full">
+                <label for="signup-email">Email address</label>
+                <input class="form-control" id="signup-email" name="email" type="email" autocomplete="email" required>
+              </div>
+
+              <div class="form-field full">
+                <label for="signup-phone">Mobile number</label>
+                <input class="form-control" id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 9876543210" inputmode="tel" pattern="[0-9\+\- ]{10,16}">
+              </div>
+
+              <div class="form-field">
+                <label for="signup-password">Password</label>
+                <input class="form-control" id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,128}" required>
+              </div>
+
+              <div class="form-field">
+                <label for="signup-confirm">Confirm password</label>
+                <input class="form-control" id="signup-confirm" name="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+              </div>
+              <p class="form-note full">Use sample values only. Form data is not transmitted; no password or personal details are stored.</p>
+
+              <div class="form-field full">
+                <label class="checkbox-row">
+                  <input id="signup-terms" type="checkbox" required>
+                  <span>I agree to the <a href="terms.html">Terms & Conditions</a> and have read the <a href="privacy.html">Privacy Policy</a>.</span>
+                </label>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Create Account</button>
+            </div>
+          </form>
+
+          <div class="auth-links">
+            <a href="login.html">Already have an account? Log in</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span>GadgetHub</span>
+        </a>
+        <p>Shop Smart. Choose Right. Discover thoughtfully presented technology, useful product information and gadgets for everyday life.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="products.html#categories">Categories</a>
+        <a href="cart.html">Shopping Cart</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>GadgetHub</h3>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Information</h3>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="login.html">My Account</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 GadgetHub. Frontend project demonstration.</span>
+      <span>Shop Smart. Choose Right.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

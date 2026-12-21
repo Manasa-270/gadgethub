@@ -1,0 +1,3 @@
+import { useEffect } from 'react'; import { Outlet, useLocation } from 'react-router-dom'; import Navbar from './Navbar'; import Footer from './Footer';
+function RouteScrollManager(){const {pathname,hash}=useLocation();useEffect(()=>{const id=hash.replace('#','');if(id){requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}));}else{window.scrollTo({top:0,behavior:'smooth'});}},[pathname,hash]);return null;}
+export default function Layout({cartCount,wishlistCount,compareCount}){return <><RouteScrollManager/><Navbar cartCount={cartCount} wishlistCount={wishlistCount} compareCount={compareCount}/><main className="main-content"><Outlet/></main><Footer/></>}
