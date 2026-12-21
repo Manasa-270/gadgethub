@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Container, Typography, TextField, Button, Box, Alert, RadioGroup, FormControlLabel, Radio, Divider } from '@mui/material';
+import { Typography, TextField, Button, Box, Alert, RadioGroup, FormControlLabel, Radio, Divider } from '@mui/material';
+import SplitFormLayout from '../components/SplitFormLayout';
 /* eslint-disable no-useless-escape */
 
 const patterns = {
@@ -56,12 +57,9 @@ export default function CheckoutPage({ cart, onSubmit }) {
     if (!cart.length) { setErrors({ cart: 'Your cart is empty. Add products before checking out.' }); return; }
     if (validate()) { onSubmit({ payment }); setData({}); setSent(true); }
   };
-  if (!cart.length && !sent) return <Container className="section"><Alert severity="warning">Your cart is empty. Add products before continuing to checkout.</Alert></Container>;
+  if (!cart.length && !sent) return <SplitFormLayout className="checkout-split-form" eyebrow="Secure your selection" title="Checkout" description="Add a product to your cart before continuing."><Alert severity="warning">Your cart is empty. Add products before continuing to checkout.</Alert></SplitFormLayout>;
 
-  return <Container className="section checkout-page">
-    <Typography className="eyebrow eyebrow-dark">Secure your selection</Typography>
-    <Typography variant="h1">Demo checkout</Typography>
-    <Typography className="checkout-note">A simple storefront demonstration. No payment is taken and no delivery is scheduled.{hasUnknownPrice ? ' One or more product prices are not verified, so the order total is unavailable.' : ''}</Typography>
+  return <SplitFormLayout className="checkout-split-form" eyebrow="Secure your selection" title="Demo checkout" description={`A simple storefront demonstration. No payment is taken and no delivery is scheduled.${hasUnknownPrice ? ' One or more product prices are not verified, so the order total is unavailable.' : ''}`}>
     {sent && <Alert severity="success" sx={{ mb: 3 }}>Demo order confirmed and saved to Order History.</Alert>}
     {errors.cart && <Alert severity="error" sx={{ mb: 3 }}>{errors.cart}</Alert>}
     <Box className="checkout-layout">
@@ -84,5 +82,5 @@ export default function CheckoutPage({ cart, onSubmit }) {
         {hasUnknownPrice && <Typography variant="caption" className="price-reference-note">A total cannot be calculated until every item has a verified price.</Typography>}
       </Box>
     </Box>
-  </Container>;
+  </SplitFormLayout>;
 }

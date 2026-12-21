@@ -23,7 +23,7 @@ const fieldRules = {
   name: ['Use 2–80 letters, spaces, apostrophes or hyphens.', rules.name],
   email: ['Enter a valid email address.', rules.email],
   phone: ['Enter a valid 10-digit Indian mobile number, optionally prefixed with +91.', rules.phone],
-  orderId: ['Use the demo order format GH-12345678.', rules.orderId],
+  orderId: ['Use the order format GH-12345678.', rules.orderId],
   message: ['Write a message between 10 and 1,000 characters.', rules.message]
 };
 const initialValues = { name: '', email: '', phone: '', type: '', orderId: '', message: '' };
@@ -45,23 +45,23 @@ export default function ContactPage() {
     if (!value.trim()) return '';
     return fieldRules[field] && !fieldRules[field][1].test(value.trim()) ? fieldRules[field][0] : '';
   };
-  const validate = (nextValues) => {
+  const validate = nextValues => {
     const nextErrors = {};
-    ['name', 'email', 'phone', 'orderId', 'message'].forEach((field) => {
-      const error = validateField(field, nextValues[field]);
-      if (error) nextErrors[field] = error;
+    ['name', 'email', 'phone', 'orderId', 'message'].forEach(field => {
+      const errorMessage = validateField(field, nextValues[field]);
+      if (errorMessage) nextErrors[field] = errorMessage;
     });
     if (!nextValues.type) nextErrors.type = 'Choose an enquiry type.';
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
-  const update = (field) => (event) => {
+  const update = field => event => {
     const value = event.target.value;
-    setValues((current) => ({ ...current, [field]: value }));
-    if (attempted) setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
+    setValues(current => ({ ...current, [field]: value }));
+    if (attempted) setErrors(current => ({ ...current, [field]: validateField(field, value) }));
     setSubmitted(false);
   };
-  const submit = (event) => {
+  const submit = event => {
     event.preventDefault();
     setAttempted(true);
     if (!validate(values)) { setSubmitted(false); return; }
@@ -74,7 +74,7 @@ export default function ContactPage() {
         <Box className="contact-hero-copy">
           <Box className="contact-kicker"><span /> GADGETHUB SUPPORT</Box>
           <Typography component="h1">Questions? We’re<br className="contact-title-break" /> all ears.</Typography>
-          <Typography className="contact-lede">From choosing your next gadget to checking a demo order, find the right help right here.</Typography>
+          <Typography className="contact-lede">From choosing your next gadget to checking an order, find the right help right here.</Typography>
           <Button component="a" href="#contact-form" variant="contained" endIcon={<ArrowForwardIcon />}>Send us a message</Button>
         </Box>
         <Box className="contact-hero-art" aria-hidden="true">
@@ -96,16 +96,18 @@ export default function ContactPage() {
             <Alert severity="info" className="contact-demo-note">This is a frontend demo. Nothing you enter is sent or stored.</Alert>
             {submitted && <Alert severity="success" role="status" className="contact-feedback">Thanks for reaching out! Your enquiry passed validation in this demo.</Alert>}
             <Box component="form" onSubmit={submit} noValidate className="contact-form">
-              <TextField label="Full name" name="name" autoComplete="name" value={values.name} onChange={update('name')} onBlur={() => setErrors((current) => ({ ...current, name: validateField('name', values.name) }))} error={!!errors.name} helperText={errors.name || ' '} required fullWidth />
-              <TextField label="Email address" name="email" type="email" autoComplete="email" value={values.email} onChange={update('email')} onBlur={() => setErrors((current) => ({ ...current, email: validateField('email', values.email) }))} error={!!errors.email} helperText={errors.email || ' '} required fullWidth />
-              <TextField label="Mobile number" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={update('phone')} onBlur={() => setErrors((current) => ({ ...current, phone: validateField('phone', values.phone) }))} error={!!errors.phone} helperText={errors.phone || ' '} required fullWidth />
+              <TextField label="Full name" name="name" autoComplete="name" value={values.name} onChange={update('name')} onBlur={() => setErrors(current => ({ ...current, name: validateField('name', values.name) }))} error={!!errors.name} helperText={errors.name || ' '} required fullWidth />
+              <TextField label="Email address" name="email" type="email" autoComplete="email" value={values.email} onChange={update('email')} onBlur={() => setErrors(current => ({ ...current, email: validateField('email', values.email) }))} error={!!errors.email} helperText={errors.email || ' '} required fullWidth />
+              <TextField label="Mobile number" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={update('phone')} onBlur={() => setErrors(current => ({ ...current, phone: validateField('phone', values.phone) }))} error={!!errors.phone} helperText={errors.phone || ' '} required fullWidth />
               <FormControl fullWidth required error={!!errors.type}>
-                <InputLabel id="enquiry-type-label">What’s this about?</InputLabel><Select labelId="enquiry-type-label" id="enquiry-type" name="type" label="What’s this about?" value={values.type} onChange={update('type')} onBlur={() => setErrors((current) => ({ ...current, type: values.type ? '' : 'Choose an enquiry type.' }))} aria-describedby="enquiry-type-error">
-                  {enquiryTypes.map((type) => <MenuItem value={type} key={type}>{type}</MenuItem>)}
-                </Select>{errors.type && <FormHelperText id="enquiry-type-error">{errors.type}</FormHelperText>}
+                <InputLabel id="enquiry-type-label">What’s this about?</InputLabel>
+                <Select labelId="enquiry-type-label" id="enquiry-type" name="type" label="What’s this about?" value={values.type} onChange={update('type')} onBlur={() => setErrors(current => ({ ...current, type: values.type ? '' : 'Choose an enquiry type.' }))} aria-describedby="enquiry-type-error">
+                  {enquiryTypes.map(type => <MenuItem value={type} key={type}>{type}</MenuItem>)}
+                </Select>
+                {errors.type && <FormHelperText id="enquiry-type-error">{errors.type}</FormHelperText>}
               </FormControl>
-              <TextField label="Order ID (optional)" name="orderId" value={values.orderId} onChange={update('orderId')} onBlur={() => setErrors((current) => ({ ...current, orderId: validateField('orderId', values.orderId) }))} error={!!errors.orderId} helperText={errors.orderId || 'Demo format: GH-12345678'} fullWidth />
-              <TextField label="Your message" name="message" multiline minRows={4} value={values.message} onChange={update('message')} onBlur={() => setErrors((current) => ({ ...current, message: validateField('message', values.message) }))} error={!!errors.message} helperText={errors.message || '10–1,000 characters'} required fullWidth />
+              <TextField label="Order ID (optional)" name="orderId" value={values.orderId} onChange={update('orderId')} onBlur={() => setErrors(current => ({ ...current, orderId: validateField('orderId', values.orderId) }))} error={!!errors.orderId} helperText={errors.orderId || 'Order format: GH-12345678'} fullWidth />
+              <TextField label="Your message" name="message" multiline minRows={4} value={values.message} onChange={update('message')} onBlur={() => setErrors(current => ({ ...current, message: validateField('message', values.message) }))} error={!!errors.message} helperText={errors.message || '10–1,000 characters'} required fullWidth />
               <Box className="contact-submit-row"><Button type="submit" variant="contained" size="large" endIcon={<ArrowForwardIcon />}>Submit enquiry</Button><Typography>Your information stays in this page.</Typography></Box>
             </Box>
           </Box>
@@ -123,12 +125,10 @@ export default function ContactPage() {
       </Container>
     </Box>
 
-    <Box component="section" className="contact-shortcuts">
-      <Container maxWidth="lg">
-        <Box className="contact-shortcuts-heading"><Typography className="contact-eyebrow">QUICK SHORTCUTS</Typography><Typography component="h2">Maybe you’re looking for…</Typography></Box>
-        <Box className="contact-shortcut-grid">{quickLinks.map(({ title, text, to, icon: Icon }) => <Box component={Link} to={to} className="contact-shortcut" key={title}><span><Icon /></span><Box><Typography component="h3">{title}</Typography><Typography>{text}</Typography></Box><ArrowForwardIcon className="contact-shortcut-arrow" /></Box>)}</Box>
-      </Container>
-    </Box>
+    <Box component="section" className="contact-shortcuts"><Container maxWidth="lg">
+      <Box className="contact-shortcuts-heading"><Typography className="contact-eyebrow">QUICK SHORTCUTS</Typography><Typography component="h2">Maybe you’re looking for…</Typography></Box>
+      <Box className="contact-shortcut-grid">{quickLinks.map(({ title, text, to, icon: Icon }) => <Box component={Link} to={to} className="contact-shortcut" key={title}><span><Icon /></span><Box><Typography component="h3">{title}</Typography><Typography>{text}</Typography></Box><ArrowForwardIcon className="contact-shortcut-arrow" /></Box>)}</Box>
+    </Container></Box>
 
     <Box component="section" className="contact-bottom-cta"><Container maxWidth="lg"><Box><Typography component="h2">Ready to find your next favourite?</Typography><Typography>Explore thoughtful tech picks, all in one place.</Typography></Box><Button component={Link} to="/products" variant="contained" endIcon={<ArrowForwardIcon />}>Explore products</Button></Container></Box>
   </Box>;
