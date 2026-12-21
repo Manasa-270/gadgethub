@@ -31,7 +31,6 @@ export default function ProductPage({ addToCart, wishlist = [], toggleWishlist, 
         <Typography variant="h1">{product.name}</Typography>
         <Typography>{product.description}</Typography>
         <Typography className="detail-price">{hasPrice ? `\u20B9${product.price.toLocaleString('en-IN')}` : 'Price unavailable'}</Typography>
-        {product.priceStatus === 'research-snapshot' && <Typography variant="caption" className="price-reference-note">{product.priceNote}</Typography>}
         {!hasPrice && <Typography variant="caption" className="price-reference-note">Current price not verified.</Typography>}
         {(specifications.length > 0 || product.model || product.manufacturerModelIdentifier || product.manufacturerSku || product.brand) && <Box className="detail-specifications">
           <Typography component="h2">Product details</Typography>

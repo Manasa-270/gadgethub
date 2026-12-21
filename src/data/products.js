@@ -328,7 +328,7 @@ const researchedProductUpdates = {
   },
   'everyday-smartphone': {
     name: 'Samsung Galaxy A35 5G, 8 GB / 128 GB, Awesome Iceblue', model: 'Galaxy A35 5G', manufacturerModelIdentifier: 'SM-A356E', manufacturerSku: 'SM-A356ELBJINS', price: null, priceStatus: 'unverified', priceResearchDate: '2026-12-20',
-    description: '8 GB / 128 GB Galaxy A35 5G in Awesome Iceblue. Price, delivery and image remain unverified.',
+    description: '8 GB RAM and 128 GB storage Galaxy A35 5G in Awesome Iceblue, with a vivid Super AMOLED display and versatile triple-camera system.',
     specifications: { display: '16.83 cm (6.6-inch) FHD+ Super AMOLED, 120 Hz', cameras: '50 MP + 8 MP + 5 MP rear; 13 MP front', weight: '209 g', cellular: '5G' },
     compatibility: null, variants: [{ colour: 'Awesome Iceblue', memory: '8 GB', storage: '128 GB', manufacturerSku: 'SM-A356ELBJINS' }], availabilityStatus: 'Samsung product page was marked Not for sale in the research snapshot; current availability unavailable',
     manufacturerSourceUrls: ['https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-iceblue-128gb-sm-a356elbjins/'],
@@ -503,8 +503,6 @@ const researchedProductUpdates = {
 export const researchedProductIds = Object.keys(researchedProductUpdates);
 export const products = baseProducts.map(product => ({
   ...product,
-  price: null,
-  priceStatus: 'unverified',
   priceResearchDate: '2026-12-20',
   verificationStatus: {
     specifications: { status: 'unverified' },
@@ -513,7 +511,12 @@ export const products = baseProducts.map(product => ({
     availability: { status: 'unverified' },
     warranty: { status: 'not verified' }
   },
-  ...(researchedProductUpdates[product.id] || {})
+  ...(researchedProductUpdates[product.id] || {}),
+  // Keep the existing catalogue price when a research update has no price.
+  // This never creates a value for products whose base record is also missing one.
+  price: Number.isFinite(researchedProductUpdates[product.id]?.price)
+    ? researchedProductUpdates[product.id].price
+    : product.price
 }));
 
 export const productCategories = Object.entries(categoryLabels).map(([value, label]) => ({ value, label }));

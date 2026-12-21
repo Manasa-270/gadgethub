@@ -28,7 +28,6 @@ export default function CheckoutPage({ cart, onSubmit }) {
   const [payment, setPayment] = useState('upi');
   const [sent, setSent] = useState(false);
   const hasUnknownPrice = cart.some(item => !Number.isFinite(item.price));
-  const hasSnapshotPrice = cart.some(item => item.priceStatus === 'research-snapshot');
   const subtotal = hasUnknownPrice ? null : cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const delivery = cart.length ? 99 : 0;
   const change = event => {
@@ -60,8 +59,9 @@ export default function CheckoutPage({ cart, onSubmit }) {
   if (!cart.length && !sent) return <Container className="section"><Alert severity="warning">Your cart is empty. Add products before continuing to checkout.</Alert></Container>;
 
   return <Container className="section checkout-page">
-    <Typography variant="h1">Checkout</Typography>
-    <Typography className="checkout-note">Complete this frontend-only demo checkout. No real payment or delivery will occur.{hasSnapshotPrice ? ' Research snapshot prices are dated references, not live quotes.' : ''}{hasUnknownPrice ? ' One or more product prices are not verified, so the order total is unavailable.' : ''}</Typography>
+    <Typography className="eyebrow eyebrow-dark">Secure your selection</Typography>
+    <Typography variant="h1">Demo checkout</Typography>
+    <Typography className="checkout-note">A simple storefront demonstration. No payment is taken and no delivery is scheduled.{hasUnknownPrice ? ' One or more product prices are not verified, so the order total is unavailable.' : ''}</Typography>
     {sent && <Alert severity="success" sx={{ mb: 3 }}>Demo order confirmed and saved to Order History.</Alert>}
     {errors.cart && <Alert severity="error" sx={{ mb: 3 }}>{errors.cart}</Alert>}
     <Box className="checkout-layout">
@@ -72,7 +72,7 @@ export default function CheckoutPage({ cart, onSubmit }) {
         <RadioGroup value={payment} onChange={event => setPayment(event.target.value)} row><FormControlLabel value="upi" control={<Radio />} label="UPI" /><FormControlLabel value="card" control={<Radio />} label="Debit/Credit Card" /><FormControlLabel value="cod" control={<Radio />} label="Cash on Delivery" /></RadioGroup>
         {payment === 'upi' && <TextField name="upi" label="Demo UPI ID" value={data.upi || ''} onChange={change} error={!!errors.upi} helperText={errors.upi || 'Example: demo@gadgethub'} required fullWidth />}
         {payment === 'card' && <Box className="checkout-fields card-fields"><TextField name="card" label="Demo card number" value={data.card || ''} onChange={change} error={!!errors.card} helperText={errors.card} inputProps={{ maxLength: 16 }} required /><TextField name="expiry" label="Expiry (MM/YY)" value={data.expiry || ''} onChange={change} error={!!errors.expiry} helperText={errors.expiry} required /><TextField name="cvv" label="CVV" value={data.cvv || ''} onChange={change} error={!!errors.cvv} helperText={errors.cvv} inputProps={{ maxLength: 4 }} required /></Box>}
-        <Button type="submit" variant="contained" size="large" disabled={sent}>Confirm Demo Order</Button>
+        <Button type="submit" variant="contained" size="large" disabled={sent} className="checkout-submit">Place demo order</Button>
       </Box>
       <Box className="checkout-summary">
         <Typography variant="h2">Order summary</Typography>
@@ -82,7 +82,6 @@ export default function CheckoutPage({ cart, onSubmit }) {
         <Box className="summary-line"><span>Demo delivery</span><strong>{delivery ? `\u20B9${delivery}` : '—'}</strong></Box>
         <Box className="summary-line summary-total"><span>Total</span><strong>{subtotal === null ? 'Unavailable' : `\u20B9${(subtotal + delivery).toLocaleString('en-IN')}`}</strong></Box>
         {hasUnknownPrice && <Typography variant="caption" className="price-reference-note">A total cannot be calculated until every item has a verified price.</Typography>}
-        {hasSnapshotPrice && <Typography variant="caption" className="price-reference-note">Research snapshot prices above are not live quotes.</Typography>}
       </Box>
     </Box>
   </Container>;

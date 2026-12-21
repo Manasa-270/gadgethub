@@ -7,7 +7,7 @@ import './styles.css';
 import './design-system.css';
 
 const theme = createTheme({
-  palette: { primary: { main: '#10213B' }, secondary: { main: '#2B63D9' }, background: { default: '#F8F9FB' }, text: { primary: '#192638', secondary: '#68778A' } },
+  palette: { primary: { main: '#c9a96a' }, secondary: { main: '#9b783f' }, background: { default: '#f8f7f3' }, text: { primary: '#102a43', secondary: '#657384' } },
   typography: {
     fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
     h1: { fontSize: 'clamp(2rem, 4.3vw, 3.35rem)', lineHeight: 1.08, fontWeight: 780, letterSpacing: '-0.05em' },

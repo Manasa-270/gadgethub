@@ -22,11 +22,9 @@ export default function AboutPage() {
     <Box component="section" className="about-hero">
       <Container className="about-hero-layout">
         <Box className="about-hero-copy">
-          <Typography className="eyebrow">The GadgetHub point of view</Typography>
           <Typography variant="h1">Technology should feel easier to choose.</Typography>
           <Typography className="about-hero-copy-text">GadgetHub brings gadgets, useful product information and a straightforward way to explore them together.</Typography>
           <Button component={Link} to="/products" variant="contained" endIcon={<ArrowForwardIcon/>}>Explore the catalogue</Button>
-          <Typography className="about-demo-note">A frontend shopping demonstration—not a live retailer.</Typography>
         </Box>
         <Box className="about-hero-visual">
           <img src="/original/assets/banners/herobanner.webp" alt="Laptop, smartphone, headphones and smartwatch displayed together"/>

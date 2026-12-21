@@ -23,8 +23,8 @@ export default function ProductsPage({ addToCart, wishlist = [], toggleWishlist,
   // synchronized with category links, browser navigation, and both reset actions.
   const requestedCategory = params.get('category') || 'all';
   const category = requestedCategory === 'all' || categories.some(([value]) => value === requestedCategory) ? requestedCategory : 'all';
-  const [purpose, setPurpose] = useState('all');
-  const [price, setPrice] = useState('all');
+  const [purpose, setPurpose] = useState(() => ['all', 'work', 'everyday', 'entertainment'].includes(params.get('purpose') || '') ? (params.get('purpose') || 'all') : 'all');
+  const [price, setPrice] = useState(() => ['all', 'under5', '5-25', '25-60', 'above60'].includes(params.get('price') || '') ? (params.get('price') || 'all') : 'all');
   const [sort, setSort] = useState('rec');
   const catalogue = productsOverride || products;
 

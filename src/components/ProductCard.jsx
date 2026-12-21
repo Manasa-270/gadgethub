@@ -14,9 +14,8 @@ export default function ProductCard({ product, onAdd, onWishlist, wishlisted = f
       <Typography variant="h6" className="product-name">{product.name}</Typography>
       <Typography color="text.secondary" variant="body2" className="product-description">{product.description}</Typography>
       <Typography className="price">{hasPrice ? `\u20B9${product.price.toLocaleString('en-IN')}` : 'Price unavailable'}</Typography>
-      {product.priceStatus === 'research-snapshot' && <Typography variant="caption" className="price-reference-note">Price reference as of {product.priceResearchDate}; not a live quote.</Typography>}
       {!hasPrice && <Typography variant="caption" className="price-reference-note">Current price not verified.</Typography>}
-      <Stack direction="row" spacing={1}><Button fullWidth variant="contained" onClick={() => onAdd(product)}>Add to Cart</Button><Button component={Link} to={`/product/${product.id}`} variant="outlined">View</Button></Stack>
+      <Stack direction="row" spacing={1} className="product-card-actions"><Button fullWidth variant="contained" onClick={() => onAdd(product)}>Add to Cart</Button><Button component={Link} to={`/product/${product.id}`} variant="outlined">View</Button></Stack>
       {onCompare && <Button className="compare-card-action" fullWidth onClick={() => onCompare(product)} aria-pressed={compared}>{compared ? '✓ Added to compare' : '⇄ Compare options'}</Button>}
     </CardContent>
   </Card>;
